@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { MagneticButton } from '@/components/ui/MagneticButton'
 import { Reveal } from '@/components/ui/Reveal'
 import { getDictionary, type Locale } from '@/lib/i18n'
+import { EmailOff } from '@/components/ui/EmailOff'
 
 export function Contact({ lang }: { lang: Locale }) {
   const t = getDictionary(lang)
@@ -49,21 +50,23 @@ export function Contact({ lang }: { lang: Locale }) {
         <Reveal delay={0.3}>
           <div className="mt-14">
             <MagneticButton strength={0.12}>
-              <motion.a
-                href="mailto:mail@bilgin.net.tr"
-                className="group relative inline-flex items-center gap-4 px-10 py-5 rounded-full bg-white text-black text-base md:text-lg font-medium tracking-tight transition-transform duration-300"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <span className="relative">mail@bilgin.net.tr</span>
-                <motion.span
-                  className="relative"
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+              <EmailOff>
+                <motion.a
+                  href="mailto:mail@bilgin.net.tr"
+                  className="group relative inline-flex items-center gap-4 px-10 py-5 rounded-full bg-white text-black text-base md:text-lg font-medium tracking-tight transition-transform duration-300"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                 >
-                  →
-                </motion.span>
-              </motion.a>
+                  <span className="relative">mail@bilgin.net.tr</span>
+                  <motion.span
+                    className="relative"
+                    animate={{ x: [0, 4, 0] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    →
+                  </motion.span>
+                </motion.a>
+              </EmailOff>
             </MagneticButton>
           </div>
         </Reveal>
