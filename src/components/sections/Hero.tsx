@@ -30,7 +30,7 @@ function AnimatedTitle({ text }: { text: string }) {
   )
 }
 
-export function Hero({ font = 'comfortaa', lang }: { font?: 'quicksand' | 'comfortaa'; lang: 'tr' | 'en' }) {
+export function Hero({ font = 'comfortaa', lang }: { font?: 'quicksand' | 'comfortaa'; lang: Locale }) {
   const t = getDictionary(lang)
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({

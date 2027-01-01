@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 interface MagneticButtonProps {
   children: React.ReactNode
@@ -15,7 +15,6 @@ export function MagneticButton({
   strength = 0.3,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [isHovered, setIsHovered] = useState(false)
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -35,7 +34,6 @@ export function MagneticButton({
   const handleMouseLeave = () => {
     x.set(0)
     y.set(0)
-    setIsHovered(false)
   }
 
   return (
@@ -44,7 +42,6 @@ export function MagneticButton({
       className={className}
       style={{ x: springX, y: springY }}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       whileTap={{ scale: 0.95 }}
     >
