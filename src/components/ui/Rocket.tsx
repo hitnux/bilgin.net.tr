@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 // SVG rocket pointing up (original vertical design)
@@ -31,16 +31,30 @@ function RocketSvg() {
   )
 }
 
-export function Rocket() {
-  const [isMobile, setIsMobile] = useState(false)
+const COARSE_POINTER_QUERY = '(pointer: coarse)'
 
-  useEffect(() => {
-    const mq = window.matchMedia('(pointer: coarse)')
-    setIsMobile(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
+function subscribeToCoarsePointer(callback: () => void) {
+  if (typeof window === 'undefined') return () => {}
+
+  const mediaQuery = window.matchMedia(COARSE_POINTER_QUERY)
+  mediaQuery.addEventListener('change', callback)
+  return () => mediaQuery.removeEventListener('change', callback)
+}
+
+function getCoarsePointerSnapshot() {
+  return typeof window !== 'undefined' && window.matchMedia(COARSE_POINTER_QUERY).matches
+}
+
+function getCoarsePointerServerSnapshot() {
+  return false
+}
+
+export function Rocket() {
+  const isMobile = useSyncExternalStore(
+    subscribeToCoarsePointer,
+    getCoarsePointerSnapshot,
+    getCoarsePointerServerSnapshot,
+  )
 
   // Desktop: mouse-follow offset (layered on top of float animation)
   const offsetX = useMotionValue(0)
