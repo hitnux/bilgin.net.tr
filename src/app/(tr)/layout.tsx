@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
-import { RootShell } from '@/components/layout/RootShell'
+import {
+  RootShell,
+  rootBodyClassName,
+  rootBodyStyle,
+} from '@/components/layout/RootShell'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { JsonLd } from '@/components/layout/JsonLd'
@@ -13,11 +17,15 @@ export const metadata: Metadata = {
 
 export default function TrLayout({ children }: { children: React.ReactNode }) {
   return (
-    <RootShell lang="tr">
-      <Navbar lang="tr" />
-      {children}
-      <Footer lang="tr" />
-      <JsonLd lang="tr" />
-    </RootShell>
+    <html lang="tr" className="dark">
+      <body className={rootBodyClassName} style={rootBodyStyle}>
+        <RootShell>
+          <Navbar lang="tr" />
+          {children}
+          <Footer lang="tr" />
+          <JsonLd lang="tr" />
+        </RootShell>
+      </body>
+    </html>
   )
 }
