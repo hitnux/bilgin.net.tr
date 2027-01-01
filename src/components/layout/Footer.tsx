@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { getDictionary, defaultLocale, type Locale } from '@/lib/i18n'
-import { EmailOff } from '@/components/ui/EmailOff'
+import { EmailLink } from '@/components/ui/EmailAddress'
 
 export function Footer({ lang }: { lang: Locale }) {
   const t = getDictionary(lang)
@@ -52,14 +52,7 @@ export function Footer({ lang }: { lang: Locale }) {
             >
               {t.footer.legal}
             </Link>
-            <EmailOff>
-              <a
-                href="mailto:mail@bilgin.net.tr"
-                className="text-xs text-white/30 hover:text-white/70 transition-colors"
-              >
-                mail@bilgin.net.tr
-              </a>
-            </EmailOff>
+            <EmailLink className="text-xs text-white/30 hover:text-white/70 transition-colors" />
           </div>
 
           <p className="text-[11px] text-white/20">
