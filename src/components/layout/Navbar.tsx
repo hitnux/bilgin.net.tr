@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { LangToggle } from '@/components/ui/LangToggle'
 import { getDictionary, defaultLocale, type Locale } from '@/lib/i18n'
+import { EmailOff } from '@/components/ui/EmailOff'
 
 export function Navbar({ lang }: { lang: Locale }) {
   const t = getDictionary(lang)
@@ -101,12 +102,14 @@ export function Navbar({ lang }: { lang: Locale }) {
                     {link.label}
                   </Link>
                 ))}
-                <a
-                  href="mailto:mail@bilgin.net.tr"
-                  className="text-sm text-white/40 hover:text-white transition-colors"
-                >
-                  mail@bilgin.net.tr
-                </a>
+                <EmailOff>
+                  <a
+                    href="mailto:mail@bilgin.net.tr"
+                    className="text-sm text-white/40 hover:text-white transition-colors"
+                  >
+                    mail@bilgin.net.tr
+                  </a>
+                </EmailOff>
               </div>
             </SheetContent>
           </Sheet>

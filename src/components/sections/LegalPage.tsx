@@ -1,5 +1,7 @@
+import { Fragment } from 'react'
 import { getLegalContent } from '@/lib/legal-i18n'
 import type { Locale } from '@/lib/i18n'
+import { EmailOff } from '@/components/ui/EmailOff'
 
 export function LegalPage({ lang, page }: { lang: Locale; page: 'privacy' | 'legal' }) {
   const content = getLegalContent(lang, page)
@@ -16,7 +18,14 @@ export function LegalPage({ lang, page }: { lang: Locale; page: 'privacy' | 'leg
           {content.sections.map((section) => (
             <section key={section.title}>
               <h2 className="text-lg font-medium text-white/90">{section.title}</h2>
-              <p className="mt-3 text-sm text-white/50 leading-relaxed">{section.body}</p>
+              <p className="mt-3 text-sm text-white/50 leading-relaxed">
+                {section.body.split('mail@bilgin.net.tr').map((part, index, parts) => (
+                  <Fragment key={index}>
+                    {part}
+                    {index < parts.length - 1 && <EmailOff>mail@bilgin.net.tr</EmailOff>}
+                  </Fragment>
+                ))}
+              </p>
             </section>
           ))}
         </div>
