@@ -18,23 +18,41 @@ interface ShootingStar {
   delay: string
 }
 
-function generateStars(count: number, minSize: number, maxSize: number, minOp: number, maxOp: number): Star[] {
+function createSeededRandom(seed: number) {
+  let state = seed
+
+  return () => {
+    state = (state * 16807) % 2147483647
+    return (state - 1) / 2147483646
+  }
+}
+
+function generateStars(
+  count: number,
+  minSize: number,
+  maxSize: number,
+  minOp: number,
+  maxOp: number,
+  seed: number,
+): Star[] {
+  const random = createSeededRandom(seed)
+
   return Array.from({ length: count }, () => ({
-    left: `${Math.random() * 100}%`,
-    top: `${Math.random() * 100}%`,
-    size: Math.random() * (maxSize - minSize) + minSize,
-    duration: `${Math.random() * 3 + 2}s`,
-    minOpacity: minOp + Math.random() * (maxOp - minOp),
-    delay: `${Math.random() * 5}s`,
+    left: `${random() * 100}%`,
+    top: `${random() * 100}%`,
+    size: random() * (maxSize - minSize) + minSize,
+    duration: `${random() * 3 + 2}s`,
+    minOpacity: minOp + random() * (maxOp - minOp),
+    delay: `${random() * 5}s`,
   }))
 }
 
 export function StarField() {
-  // Generate stars once (client-only to avoid hydration mismatch)
+  // Deterministic values keep the server render and hydration markup identical.
   const stars = useMemo(() => ({
-    layer1: generateStars(80, 0.5, 1.5, 0.2, 0.5),
-    layer2: generateStars(50, 1, 2.5, 0.3, 0.6),
-    layer3: generateStars(20, 1.5, 3, 0.4, 0.7),
+    layer1: generateStars(80, 0.5, 1.5, 0.2, 0.5, 17),
+    layer2: generateStars(50, 1, 2.5, 0.3, 0.6, 43),
+    layer3: generateStars(20, 1.5, 3, 0.4, 0.7, 91),
   }), [])
 
   const shootingStars: ShootingStar[] = useMemo(() => [
