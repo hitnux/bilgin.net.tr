@@ -1,9 +1,32 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
+const COARSE_POINTER_QUERY = '(pointer: coarse)'
+
+function subscribeToCoarsePointer(callback: () => void) {
+  if (typeof window === 'undefined') return () => {}
+
+  const mediaQuery = window.matchMedia(COARSE_POINTER_QUERY)
+  mediaQuery.addEventListener('change', callback)
+  return () => mediaQuery.removeEventListener('change', callback)
+}
+
+function getCoarsePointerSnapshot() {
+  return typeof window !== 'undefined' && window.matchMedia(COARSE_POINTER_QUERY).matches
+}
+
+function getCoarsePointerServerSnapshot() {
+  return false
+}
+
 export function CustomCursor() {
+  const isCoarsePointer = useSyncExternalStore(
+    subscribeToCoarsePointer,
+    getCoarsePointerSnapshot,
+    getCoarsePointerServerSnapshot,
+  )
   const [visible, setVisible] = useState(false)
   const [hovering, setHovering] = useState(false)
   const cursorX = useMotionValue(-100)
@@ -13,6 +36,8 @@ export function CustomCursor() {
   const y = useSpring(cursorY, springConfig)
 
   useEffect(() => {
+    if (isCoarsePointer) return
+
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX - 16)
       cursorY.set(e.clientY - 16)
@@ -43,10 +68,10 @@ export function CustomCursor() {
       document.removeEventListener('mouseleave', handleLeave)
       observer.disconnect()
     }
-  }, [cursorX, cursorY])
+  }, [cursorX, cursorY, isCoarsePointer])
 
-  // Hide on mobile
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+  // Hide on coarse-pointer devices after hydration has synchronized the media query.
+  if (isCoarsePointer) {
     return null
   }
 
